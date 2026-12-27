@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Explore jobs{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">JOB BOARD</div><h1>Explore opportunities</h1><p>Find a role that fits your skills and goals.</p></div>
+<form method="get" class="filter-panel">
+  <label>Keyword<input name="q" value="{{ query }}" placeholder="Title or company"></label>
+  <label>Location<input name="location" value="{{ location }}" placeholder="City or remote"></label>
+  <label>Job type<select name="type"><option value="">All types</option>{% for value,label in types %}<option value="{{ value }}" {% if kind == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <button class="btn btn-primary">Filter jobs</button><a class="text-link" href="{% url 'job_list' %}">Clear</a>
+</form>
+<div class="section"><div class="section-heading"><h2>Available roles <span class="count">{{ jobs|length }}</span></h2></div>
+<div class="job-grid">{% for job in jobs %}{% include "jobs/card.html" %}{% empty %}<div class="empty">No jobs match your search. Try different filters.</div>{% endfor %}</div></div>
+{% endblock %}

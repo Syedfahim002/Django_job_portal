@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 310" fill="none">
+<defs>
+ <linearGradient id="screen" x1="160" y1="55" x2="390" y2="218" gradientUnits="userSpaceOnUse"><stop stop-color="#e8fff0"/><stop offset="1" stop-color="#a0dbbf"/></linearGradient>
+ <linearGradient id="base" x1="130" y1="210" x2="430" y2="264" gradientUnits="userSpaceOnUse"><stop stop-color="#d1ead9"/><stop offset="1" stop-color="#72aa98"/></linearGradient>
+ <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#9bd2b7" opacity=".35"/></pattern>
+</defs>
+<circle cx="293" cy="151" r="131" fill="#28614f"/>
+<circle cx="293" cy="151" r="111" stroke="#53947a" stroke-dasharray="3 7"/>
+<path d="M35 47h96v110H35zM431 177h77v88h-77z" fill="url(#dots)"/>
+<path d="M66 232c81 40 291 62 416-7" stroke="#71ae92" stroke-width="1.5" opacity=".7"/>
+<ellipse cx="293" cy="265" rx="167" ry="18" fill="#123c30" opacity=".55"/>
+<!-- laptop -->
+<path d="M151 70q0-9 10-10l217-8q10 0 11 10l13 146-245 12z" fill="#153e32" stroke="#83bca1" stroke-width="3"/>
+<path d="m164 72 213-8 12 130-223 12z" fill="url(#screen)"/>
+<circle cx="272" cy="62" r="2" fill="#8ac5a7"/>
+<path d="m168 87 211-9" stroke="#81bca1" stroke-width="1.5"/>
+<circle cx="174" cy="79" r="2" fill="#559679"/><circle cx="181" cy="79" r="2" fill="#559679"/><circle cx="188" cy="78" r="2" fill="#559679"/>
+<path d="m180 101 45-2 3 5-47 3z" fill="#42896a"/>
+<path d="m180 113 77-4 1 4-78 4z" fill="#74ad91"/>
+<path d="m181 128 176-9 2 55-177 10z" fill="#f1fff4" stroke="#8abb9d"/>
+<rect x="190" y="137" width="22" height="23" rx="4" transform="rotate(-3 190 137)" fill="#83c7a1"/>
+<path d="m219 139 65-4m-65 12 94-5m-94 12 48-3" stroke="#69a889" stroke-width="3" stroke-linecap="round"/>
+<path d="m157 217 245-12 49 32q3 4-5 7l-236 19q-10 0-16-5l-44-33q-4-5 7-8Z" fill="url(#base)" stroke="#7bb39a" stroke-width="2"/>
+<path d="m151 226 45 32q6 5 16 5l234-19 3-6-242 20-53-36z" fill="#4b856f"/>
+<path d="m179 220 202-10 27 17-205 14z" fill="#578f78"/>
+<g stroke="#a4d2b6" stroke-width="1.5" opacity=".85">
+<path d="m188 224 202-11m-195 16 201-12m-195 17 202-12M205 218l23 19m-3-20 23 19m-3-20 23 18m-3-19 23 18m-3-19 23 17m-3-18 23 17m-3-18 23 17m-3-18 23 16"/>
+</g>
+<path d="m265 240 57-4 11 8-57 5z" fill="#83b69f" stroke="#619b82"/>
+<!-- floating opportunity card -->
+<g transform="rotate(-8 105 122)">
+<rect x="32" y="91" width="126" height="75" rx="12" fill="#123a2d" opacity=".35" transform="translate(3 5)"/>
+<rect x="32" y="91" width="126" height="75" rx="12" fill="#f2f9e9"/>
+<rect x="43" y="103" width="29" height="29" rx="8" fill="#c6e9a1"/>
+<g stroke="#32694b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="49" y="113" width="17" height="12" rx="3"/><path d="M54 113v-3h7v3m-12 5h17"/></g>
+<path d="M81 110h61M81 119h43M44 145h93M44 152h66" stroke="#8eb69b" stroke-width="3" stroke-linecap="round"/>
+</g>
+<!-- floating profile card -->
+<g transform="rotate(9 434 85)">
+<rect x="393" y="40" width="100" height="91" rx="14" fill="#123a2d" opacity=".35" transform="translate(3 5)"/>
+<rect x="393" y="40" width="100" height="91" rx="14" fill="#f5d995"/>
+<circle cx="443" cy="68" r="17" fill="#fff1cb"/>
+<circle cx="443" cy="64" r="6" fill="#aa7951"/>
+<path d="M431 78q1-10 12-10t12 10" fill="#aa7951"/>
+<path d="M413 98h60m-51 9h42" stroke="#b38d58" stroke-width="3" stroke-linecap="round"/>
+</g>
+<!-- sparkles -->
+<g stroke="#c8eea5" stroke-width="2" stroke-linecap="round"><path d="M112 47v16m-8-8h16M460 151v12m-6-6h12M65 192v10m-5-5h10"/></g>
+<circle cx="133" cy="35" r="3" fill="#e5c584"/><circle cx="487" cy="140" r="3" fill="#e5c584"/>
+</svg>

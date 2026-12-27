@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Apply for {{ job.title }}{% endblock %}
+{% block content %}<div class="form-panel panel"><div class="eyebrow">APPLICATION</div><h1>Apply for {{ job.title }}</h1><p>{{ job.company }} · {{ job.location }}</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary">Submit application</button></form></div>{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading heading-row"><div><div class="eyebrow">WORKSPACE</div><h1>{{ user.first_name|default:user.username }}’s dashboard</h1><p>Manage your career activity in one place.</p></div>{% if role == 'recruiter' %}<a class="btn btn-primary" href="{% url 'job_create' %}">Post a job</a>{% endif %}</div>
+{% if role == 'recruiter' %}
+<section class="section"><div class="section-heading"><h2>Your job posts</h2><span class="count">{{ jobs|length }}</span></div>
+<div class="stack">{% for job in jobs %}<article class="panel row-panel"><div><h3><a href="{% url 'job_detail' job.pk %}">{{ job.title }}</a></h3><p>{{ job.company }} · {{ job.location }}</p></div><div class="inline"><span class="pill">{% if job.is_active %}Open{% else %}Closed{% endif %}</span><a class="text-link" href="{% url 'job_edit' job.pk %}">Edit</a></div></article>{% empty %}<div class="empty">You have not posted any jobs yet.</div>{% endfor %}</div></section>
+{% endif %}
+<section class="section"><div class="section-heading"><h2>{% if role == 'recruiter' %}Received applications{% else %}Your applications{% endif %}</h2><span class="count">{{ applications|length }}</span></div>
+<div class="stack">{% for application in applications %}<article class="panel row-panel"><div><h3>{% if application.job.is_active or role == 'recruiter' %}<a href="{% url 'job_detail' application.job.pk %}">{{ application.job.title }}</a>{% else %}{{ application.job.title }}{% endif %}</h3>
+<p>{{ application.job.company }} · {{ application.applied_at|date:"M j, Y" }}</p>
+{% if not application.job.is_active and role != 'recruiter' %}
+<details>
+  <summary>View closed job details</summary>
+  <p>Closed · {{ application.job.location }} · {{ application.job.job_type }}</p>
+  {% if application.job.salary %}<p>Compensation: {{ application.job.salary }}</p>{% endif %}
+  <h4>About the role</h4><div class="prose">{{ application.job.description|linebreaks }}</div>
+  {% if application.job.requirements %}<h4>Requirements</h4><div class="prose">{{ application.job.requirements|linebreaks }}</div>{% endif %}
+</details>
+{% endif %}
+{% if role == 'recruiter' %}<p><a class="text-link" href="{% url 'applicant_detail' application.pk %}">Applicant: {{ application.seeker.get_full_name|default:application.seeker.username }}</a></p>{% if application.cover_letter %}<div class="prose">{{ application.cover_letter|linebreaks }}</div>{% endif %}{% endif %}</div>
+{% if role == 'recruiter' %}<form class="inline" method="post" action="{% url 'update_status' application.pk %}">{% csrf_token %}<select name="status" aria-label="Application status">{% for value,label in application.Status.choices %}<option value="{{ value }}" {% if application.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-outline btn-small">Update</button></form>{% else %}<span class="pill">{{ application.status }}</span>{% endif %}</article>{% empty %}<div class="empty">No applications yet.</div>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div style="margin:0 0 20px;padding:18px;background:#e5f1df;border-radius:12px;color:#214b35">
+  <strong>CareerNest administration</strong>
+  <p style="margin:8px 0">View portal statistics and recent activity.</p>
+  <a href="{% url 'admin_dashboard' %}" style="font-weight:bold;color:#176747">Open custom dashboard →</a>
+</div>
+{{ block.super }}
+{% endblock %}

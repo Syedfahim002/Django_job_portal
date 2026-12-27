@@ -1,0 +1,7 @@
+<article class="job-card">
+  <div class="card-top"><span class="company-icon">{{ job.company|first|upper }}</span><span class="pill">{{ job.job_type }}</span></div>
+  <div class="company-name">{{ job.company }}</div>
+  <h3><a href="{% url 'job_detail' job.pk %}">{{ job.title }}</a></h3>
+  <div class="meta"><span><svg class="icon"><use href="#i-pin"/></svg>{{ job.location }}</span></div>
+  <div class="card-bottom"><span>{{ job.created_at|date:"M j, Y" }}</span><a href="{% url 'job_detail' job.pk %}" aria-label="View {{ job.title }}">View role <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+</article>
