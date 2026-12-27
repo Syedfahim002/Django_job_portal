@@ -14,7 +14,7 @@ def signup(request):
         with transaction.atomic():
             user = form.save()
             Profile.objects.create(user=user, role=form.cleaned_data["role"])
-        login(request, user)
+        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         return redirect("profile_edit")
     return render(request, "accounts/signup.html", {"form": form})
 
