@@ -1,93 +1,72 @@
 # Django Job Portal · CareerNest
 
-একটি সম্পূর্ণ Django class project। Responsive interface, job board, seeker এবং recruiter profile ও আলাদা dashboard রয়েছে।
+A Django class project with a responsive interface, a job board, job seeker and recruiter profiles, and separate dashboards.
 
 ## Features
 
-- Job search এবং location ও job type দিয়ে filter
-- Seeker / recruiter registration, login এবং logout
-- Professional profile edit, bio ও skills
-- Recruiter-এর job create, edit ও close
-- Seeker-এর application এবং optional cover letter
-- Recruiter-এর applicant profile ও application status management
-- SQLite database, Django admin এবং automated workflow tests
-- Local SVG illustration ও CSS, কোনো external CDN প্রয়োজন নেই
+- Job search with location and job type filters
+- Seeker and recruiter registration, login and logout
+- Profile editing with bio and skills
+- Recruiters can create, edit and close jobs
+- Seekers can apply with an optional cover letter
+- Recruiters can view applicants and update application status
+- Custom admin dashboard, Django admin and automated tests
+- SQLite database, local CSS and SVG (no external CDN)
 
-## Windows-এ চালানোর নিয়ম
+## Setup
 
-Python 3.12 বা 3.13 এবং PowerShell ব্যবহার করুন। ZIP extract করে `Django_job_portal` folder-এ PowerShell খুলুন।
+Requires Python 3.12 or 3.13. Open a terminal in the `Django_job_portal` folder.
 
-প্রথমবার নিচের command চালান।
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed_demo
-python manage.py runserver
-```
-
-PowerShell-এ activation চালু না হলে সরাসরি virtual environment-এর Python ব্যবহার করতে পারেন।
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py seed_demo
-.\.venv\Scripts\python.exe manage.py runserver
-```
-
-পরেরবার project চালাতে folder-এ PowerShell খুলে চালান।
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-python manage.py runserver
-```
-
-## Linux-এ চালানোর নিয়ম
-
-Python 3.12 বা 3.13 ব্যবহার করুন। ZIP extract করে `Django_job_portal` folder-এ terminal খুলুন।
-
-প্রথমবার নিচের command চালান।
+### Linux
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
+export DJANGO_SECRET_KEY='your-own-random-key'
+export DJANGO_DEBUG="1"   # local development only
 python manage.py migrate
 python manage.py seed_demo
 python manage.py runserver
 ```
 
-পরেরবার project চালাতে ব্যবহার করুন।
+### Windows (PowerShell)
 
-```bash
-source .venv/bin/activate
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+$env:DJANGO_SECRET_KEY="your-own-random-key"
+$env:DJANGO_DEBUG="1"
+python manage.py migrate
+python manage.py seed_demo
 python manage.py runserver
 ```
 
-### Browser ও server
+Open http://127.0.0.1:8000/ and press `Ctrl+C` to stop the server. Set the two variables again in every new terminal.
 
-Windows বা Linux থেকে server চালু হলে http://127.0.0.1:8000/ খুলুন। Server বন্ধ করতে terminal-এ `Ctrl+C` চাপুন।
+Generate a secret key with:
 
-ZIP-এ sample data-সহ SQLite database দেওয়া আছে। `seed_demo` আবার চালালেও একই demo account ও job পুনরায় তৈরি হবে না।
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
 
-## Demo accounts
+## Demo accounts (local use only)
 
 | Role | Username | Password |
 | --- | --- | --- |
 | Seeker | `demo_seeker` | `CareerDemo2026!` |
 | Recruiter | `demo_recruiter` | `CareerDemo2026!` |
 
-এগুলো শুধুই local class demonstration-এর জন্য। নতুন account-ও তৈরি করা যায়।
+Do not run `seed_demo` on a live server, because these passwords are public.
 
 ## Demo workflow
 
-1. Seeker হিসেবে login করে Explore jobs থেকে একটি role খুলুন।
-2. Apply করে Dashboard-এ application দেখুন।
-3. Logout করে recruiter হিসেবে login করুন।
-4. Dashboard-এ applicant profile দেখুন এবং status update করুন।
-5. Recruiter নতুন job post বা পুরোনো job edit করতে পারবেন। Is active বন্ধ করলে job board থেকে সরে যাবে।
+1. Log in as the seeker and open a job from Explore jobs.
+2. Apply and check the application on the Dashboard.
+3. Log out and log in as the recruiter.
+4. View the applicant profile and update the status.
+5. Post a new job or edit one. Turning off "Is active" removes it from the job board.
 
 ## Admin
 
@@ -95,7 +74,7 @@ ZIP-এ sample data-সহ SQLite database দেওয়া আছে। `seed_de
 python manage.py createsuperuser
 ```
 
-তারপর http://127.0.0.1:8000/admin/ খুলুন।
+Log in at http://127.0.0.1:8000/admin/, then open http://127.0.0.1:8000/management/ for the custom dashboard (staff only). It shows user, job and application counts, status breakdown and recent activity.
 
 ## Tests
 
@@ -110,33 +89,11 @@ python manage.py test
 Django_job_portal/
 ├── manage.py
 ├── requirements.txt
-├── db.sqlite3
-├── portal/                  # Django settings and root URLs
-├── accounts/                # Profiles, registration and account views
-│   └── migrations/
-├── jobs/                    # Jobs, applications and dashboards
-│   ├── migrations/
-│   └── management/commands/  # seed_demo
+├── portal/       # settings and root URLs
+├── accounts/     # profiles and registration
+├── jobs/         # jobs, applications, dashboards, seed_demo
 ├── templates/
-│   ├── accounts/
-│   └── jobs/
 └── static/
-    ├── css/
-    ├── js/
-    └── images/
 ```
 
-এই configuration local development ও class presentation-এর জন্য তৈরি। Production deployment-এর জন্য আলাদা configuration ও উপযুক্ত deployment setup প্রয়োজন।
-
-## Custom Admin Dashboard
-
-Admin account না থাকলে তৈরি করুন।
-
-```bash
-python manage.py createsuperuser
-python manage.py runserver
-```
-
-http://127.0.0.1:8000/admin/ থেকে admin হিসেবে login করুন। এরপর http://127.0.0.1:8000/management/ খুলুন অথবা Django Admin home থেকে **Open custom dashboard** চাপুন।
-
-Dashboard-এ users, seekers, recruiters, jobs, applications-এর সংখ্যা, application status breakdown এবং recent activity দেখা যাবে। Management shortcuts থেকে Django Admin-এর সংশ্লিষ্ট তালিকায় যাওয়া যাবে। Dashboard শুধু staff account-এর জন্য উপলব্ধ। নতুন superuser এই সুবিধা পাবে।
+This configuration is for local development and class presentation. Production deployment needs additional settings.
